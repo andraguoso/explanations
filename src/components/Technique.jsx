@@ -371,22 +371,22 @@ const golds = [
                 diff: "",
                 statement: ``,
                 code: `
-                    #include <bits/stdc++.h>
-                    using namespace std;
-                    void sol() {
-                        int n; cin>>n;
-                        int ans=0;
-                        for(int x=1; x*x<=n; x++) {
-                            if(n%x) continue;
-                            ans++; if(x != n/x) ans++;
-                        }
-                        cout << ans << endl;
-                    }
+#include <bits/stdc++.h>
+using namespace std;
+void sol() {
+    int n; cin>>n;
+    int ans=0;
+    for(int x=1; x*x<=n; x++) {
+        if(n%x) continue;
+        ans++; if(x != n/x) ans++;
+    }
+    cout << ans << endl;
+}
 
-                    int main() {
-                        int t; cin>>t;
-                        while(t--) sol();
-                    }
+int main() {
+    int t; cin>>t;
+    while(t--) sol();
+}
                 `
             },
             {
@@ -434,8 +434,8 @@ export default function ShowTechnique({ technique }) {
     if (!technique) return null;
 
     return (
-        <section className="flex flex-col gap-4 w-[100vh]">
-            <span className="font-bold">{technique.name}</span>
+        <section className="flex flex-col gap-4 w-[120vh]">
+            <span className="font-bold text-center">{technique.name}</span>
 
             <section>
                 <span>brief concept</span>
@@ -444,8 +444,8 @@ export default function ShowTechnique({ technique }) {
 
             <section className="flex flex-col gap-2">
                 <span>problem set</span>
-                <section className="flex flex-row gap-3">
-                    <div className="flex flex-col items-start w-1/3 gap-1">
+                <section className="flex flex-col gap-3">
+                    <div className="flex flex-row items-start w-2/5 gap-1">
                         {
                             technique.problems.map((problem, i) => (
                                 <button key={i}
@@ -453,21 +453,19 @@ export default function ShowTechnique({ technique }) {
                                         setSelectedP(problem);
                                         setShow("statement");
                                     }}
-                                    className="bg-gray-200 rounded-md p-2 w-[25vh]"
+                                    className="bg-gray-200 rounded-md p-2 w-[50vh] h-auto"
                                 >
                                     <span className="flex flex-col items-start">
                                         <span>{problem.problemName}</span>
-                                        <span className="flex flex-row gap-2 text-[1.9vh] text-gray-500">
+                                        <span className="flex flex-row gap-2 text-[2.3vh] text-gray-500">
                                             <span>{problem.source}</span>
-                                            <span>·</span>
-                                            <span>{problem.diff}</span>
                                         </span>
                                     </span>
                                 </button>
                             ))
                         }
                     </div>
-                    <div className="w-2/3">
+                    <div className="w-3/5">
                         {
                             <>
                                 {selectedP ? (

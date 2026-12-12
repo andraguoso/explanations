@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
-import ShowTechnique, { bronzes } from "./components/Technique"
+import ShowTechnique from "./components/Technique"
+import { bronzes } from "./components/Technique"
 import { silvers } from "./components/Technique"
 import { golds } from "./components/Technique"
 
@@ -28,7 +29,7 @@ function App() {
                 <span className="font-bold">bronze topics</span>
                 {bronzes.map((technique) => (
                   <span
-                    className="flex flex-row"
+                    className="flex flex-row hover:scale-105"
                     onClick={() => setCurrentT(technique)}
                   >
                     {technique.name}
@@ -40,7 +41,7 @@ function App() {
                 <span className="font-bold">silver topics</span>
                 {silvers.map((technique) => (
                   <span
-                    className="flex flex-row"
+                    className="flex flex-row hover:scale-105"
                     onClick={() => setCurrentT(technique)}
                   >
                     {technique.name}
@@ -52,7 +53,7 @@ function App() {
                 <span className="font-bold">gold topics</span>
                 {golds.map((technique) => (
                   <span
-                    className="flex flex-row"
+                    className="flex flex-row hover:scale-105"
                     onClick={() => setCurrentT(technique)}
                   >
                     {technique.name}
